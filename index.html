@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cengiz Dağcı — Edebiyat Podcast</title>
-<meta name="description" content="Cengiz Dağcı'nın hayatını anlatan edebiyat podcast'i: video, bölümler ve Türkçe altyazı.">
-<meta property="og:title" content="Cengiz Dağcı — Edebiyat Podcast">
-<meta property="og:description" content="Hiç görmediği bir ülkeyi kendi diliyle yazan adam: Cengiz Dağcı.">
-<meta property="og:type" content="video.other">
-<meta property="og:video" content="video.mp4">
+<title>Edebiyat Podcast</title>
+<meta name="description" content="Özel edebiyat serisi — parola ile erişilir.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Edebiyat Podcast">
+<meta property="og:description" content="Özel içerik — erişim için parola gerekir.">
+<meta property="og:type" content="website">
 <meta property="og:image" content="poster.jpg">
 <meta name="theme-color" content="#0d0f13">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎙️</text></svg>">
@@ -20,232 +20,175 @@
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:
-      radial-gradient(1100px 520px at 50% -12%, #1d2432 0%, transparent 70%),
-      var(--bg);
-    color:var(--tx);
-    font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
-    -webkit-font-smoothing:antialiased;
+    background:radial-gradient(1100px 520px at 50% -12%, #1d2432 0%, transparent 70%), var(--bg);
+    color:var(--tx); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100vh;
   }
-  .wrap{max-width:1000px;margin:0 auto;padding:28px 16px 72px}
-  header.hero{text-align:center;margin-bottom:22px}
-  .kicker{
-    display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--acc);border:1px solid #3a3220;border-radius:999px;padding:5px 14px;
-    background:#1b1811;
-  }
-  h1{
-    font-family:Iowan Old Style,"Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    font-weight:600;font-size:clamp(28px,6vw,46px);line-height:1.12;margin:14px 0 6px;
-  }
-  .sub{color:var(--dim);margin:0;font-size:clamp(14px,2.6vw,17px)}
-  .meta{color:#6f7d94;font-size:13px;margin-top:10px}
-  .meta span{white-space:nowrap}
-  .meta i{color:#48546a;font-style:normal;margin:0 8px}
+  body.kilitli .icerik{display:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 64px}
 
-  .player{
-    position:relative;background:#000;border:1px solid var(--line);border-radius:14px;
-    overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);margin-top:20px;
+  /* ---------- kapı ---------- */
+  #kapi{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:50;
+    background:radial-gradient(900px 500px at 50% 0%, #1b2230 0%, #0b0d11 70%);transition:opacity .35s}
+  #kapi.kapali{opacity:0;pointer-events:none}
+  .kutu{width:min(420px,100%);background:rgba(20,25,34,.92);border:1px solid var(--line);
+    border-radius:16px;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.6);text-align:center}
+  .kutu .kili{font-size:34px;line-height:1}
+  .kutu h1{font-family:Iowan Old Style,Palatino,Georgia,serif;font-weight:600;font-size:23px;margin:10px 0 4px}
+  .kutu p{color:var(--dim);font-size:13.5px;margin:0 0 18px}
+  input[type=password]{
+    width:100%;font:inherit;color:var(--tx);background:#0f131a;border:1px solid var(--line);
+    border-radius:10px;padding:11px 13px;text-align:center;letter-spacing:.06em;
   }
-  video{display:block;width:100%;aspect-ratio:16/9;background:#000;max-height:74vh}
-  video::cue{background:rgba(8,10,14,.72);color:#fff;font-size:0.95em;line-height:1.35;text-shadow:none}
+  input[type=password]:focus{outline:none;border-color:#42516b}
+  .kutu button{margin-top:12px;width:100%}
+  #hata{color:#e88d7a;font-size:13px;min-height:18px;margin-top:9px}
+  #kapidurum{color:#7d8ba3;font-size:12.5px;min-height:16px;margin-top:4px}
+  .not{color:#5f6c82;font-size:11.5px;margin-top:14px;line-height:1.5}
 
-  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 13px;background:var(--bg2);border-top:1px solid var(--line)}
-  button,select{
-    font:inherit;color:var(--tx);background:#1e2532;border:1px solid var(--line);
-    border-radius:9px;padding:7px 12px;cursor:pointer;transition:.15s;
-  }
-  button:hover,select:hover{background:#26303f;border-color:#33405538}
+  /* ---------- içerik ---------- */
+  header.hero{text-align:center;margin-bottom:18px}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);
+    border:1px solid #3a3220;border-radius:999px;padding:5px 14px;background:#1b1811}
+  h1.baslik{font-family:Iowan Old Style,"Palatino Linotype",Palatino,Georgia,serif;font-weight:600;
+    font-size:clamp(26px,5.4vw,40px);line-height:1.12;margin:14px 0 4px}
+  .ustbuton{position:absolute;right:16px;top:16px}
+  .ust{position:relative}
+  button,select{font:inherit;color:var(--tx);background:#1e2532;border:1px solid var(--line);
+    border-radius:9px;padding:7px 12px;cursor:pointer;transition:.15s}
+  button:hover:not([disabled]),select:hover{background:#26303f}
   button:active{transform:translateY(1px)}
   button.on{background:#2d2717;border-color:#5c4c26;color:var(--acc)}
+  button[disabled]{opacity:.45;cursor:default}
   .primary{background:linear-gradient(180deg,#e6c079,#cf9f50);color:#1a1408;border-color:#8a6a2c;font-weight:650}
   .primary:hover{background:linear-gradient(180deg,#f0cd88,#d8a958)}
+
+  .karti{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:6px 0 20px}
+  .bolumKart{display:flex;gap:12px;align-items:center;text-align:left;padding:9px;background:#161b24;border:1px solid var(--line);border-radius:12px}
+  .bolumKart:hover{background:#1d2532;border-color:#3a4761}
+  .bolumKart.secili{border-color:#6b5829;background:#221f16}
+  .bolumKart img{width:96px;height:54px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#000}
+  .bolumKart .u{display:flex;flex-direction:column;min-width:0}
+  .bolumKart b{font-size:15px;color:#f0f3f9}
+  .bolumKart i{font-style:normal;font-size:12.5px;color:#9fabc0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bolumKart em{font-style:normal;font-size:11.5px;color:#6f7d94;margin-top:2px}
+
+  .player{position:relative;background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  video{display:block;width:100%;aspect-ratio:16/9;background:#000;max-height:70vh}
+  video::cue{background:rgba(8,10,14,.72);color:#fff;font-size:.95em;line-height:1.35;text-shadow:none}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 13px;background:var(--bg2);border-top:1px solid var(--line)}
   .spacer{flex:1 1 8px}
   .time{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px;min-width:96px;text-align:center}
+  #durum{padding:8px 13px;background:#10141b;border-top:1px solid var(--line);color:#93a1b7;font-size:12.5px;min-height:14px}
+  #durum:empty{display:none}
+  #yol{height:3px;background:var(--acc);width:0;transition:width .2s}
+  #durum.belirsiz #yol{width:100%;background:#39445a}
 
-  .panel{
-    margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
-  }
-  .panel h2{
-    font-family:Iowan Old Style,Palatino,Georgia,serif;font-size:20px;font-weight:600;
-    margin:0 0 12px;display:flex;align-items:center;gap:9px;
-  }
+  .panel{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .panel h2{font-family:Iowan Old Style,Palatino,Georgia,serif;font-size:19px;font-weight:600;margin:0 0 12px;
+    display:flex;align-items:center;gap:9px}
   .panel h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--acc)}
-  .chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-  .ch{
-    display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:#1b212d;
-    border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;
-  }
+  .bolum-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px}
+  .ch{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:#1b212d;
+    border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer}
   .ch:hover{background:#222b3a;border-color:#3a4761}
-  .ch.active{background:#2d2717;border-color:#6b5829}
+  .ch.aktif{background:#2d2717;border-color:#6b5829}
   .ch .t{font-variant-numeric:tabular-nums;font-size:12px;color:var(--acc);flex:0 0 auto}
   .ch .n{font-size:13.5px;color:#cfd8e6;line-height:1.35}
-  .ch.active .n{color:#f3e6c8}
-  .desc{color:#b6c1d3;font-size:15px}
-  .desc p{margin:0 0 10px}
-  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
-  .tag{font-size:12px;color:#a9b6c9;background:#1b212d;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+  .ch.aktif .n{color:#f3e6c8}
   .src{font-size:13px;color:#8593a9}
   .src ul{margin:8px 0 0;padding-left:20px}
   .src li{margin:3px 0}
   .src a{color:#93b4e6}
-  footer{text-align:center;color:#5c6a82;font-size:12.5px;margin-top:34px;line-height:1.7}
-  footer a{color:#7f9bc9}
   .warn{margin-top:14px;border-left:3px solid #7c5a1f;background:#1c1811;padding:10px 14px;border-radius:0 8px 8px 0;color:#c8b487;font-size:13.5px}
-  kbd{font:12px ui-monospace,Menlo,Consolas,monospace;background:#20283a;border:1px solid #303b52;border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#c3cfe2}
-  @media (max-width:640px){ .bar{gap:7px} button,select{padding:6px 10px;font-size:14px} .time{min-width:0} }
+  footer{text-align:center;color:#5c6a82;font-size:12.5px;margin-top:32px;line-height:1.7}
+  kbd{font:12px ui-monospace,Menlo,Consolas,monospace;background:#20283a;border:1px solid #303b52;
+    border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#c3cfe2}
+  @media (max-width:640px){ .bar{gap:7px} button,select{padding:6px 10px;font-size:14px} .time{min-width:0}
+    .bolumKart img{width:78px;height:44px} .ustbuton{position:static;margin-bottom:10px} }
 </style>
 </head>
-<body>
-<div class="wrap">
+<body class="kilitli">
 
-  <header class="hero">
-    <span class="kicker">Edebiyat Podcast</span>
-    <h1>Cengiz Dağcı</h1>
-    <p class="sub">Hiç görmediği bir ülkeyi kendi diliyle yazan adam — Kırım'dan Southfields'a bir ömür.</p>
-    <p class="meta"><span>🎧 5 dk 50 sn</span><i>•</i><span>1280×720</span><i>•</i><span>Altyazı: Türkçe</span><i>•</i><span>Aralık 2026</span></p>
-  </header>
-
-  <figure class="player" style="margin:0">
-    <video id="v" controls playsinline preload="metadata" poster="poster.jpg">
-      <source src="video.mp4" type="video/mp4">
-      <track id="tr" default kind="subtitles" srclang="tr" label="Türkçe" src="altyazi-tr.vtt">
-      Tarayıcınız gömülü video desteklemiyor. <a href="video.mp4">Videoyu indirin</a>.
-    </video>
-    <figcaption class="bar">
-      <button id="play" class="primary">▶ Oynat</button>
-      <button data-seek="-10" title="10 saniye geri">⟲ 10s</button>
-      <button data-seek="10" title="10 saniye ileri">10s ⟳</button>
-      <span class="time" id="time">0:00 / 5:50</span>
-      <span class="spacer"></span>
-      <select id="rate" title="Oynatma hızı">
-        <option value="0.75">0.75×</option>
-        <option value="1" selected>1× hız</option>
-        <option value="1.25">1.25×</option>
-        <option value="1.5">1.5×</option>
-        <option value="1.75">1.75×</option>
-        <option value="2">2×</option>
-      </select>
-      <button id="cc" class="on" title="Altyazı aç/kapat">💬 Altyazı</button>
-      <button id="fs" title="Tam ekran">⛶</button>
-      <button id="dl" title="Videoyu indir">⭳ MP4</button>
-    </figcaption>
-  </figure>
-
-  <section class="panel">
-    <h2>Bölümler</h2>
-    <div class="chapters" id="chapters"></div>
-  </section>
-
-  <section class="panel">
-    <h2>Bu bölümde</h2>
-    <div class="desc">
-      <p>9 Mart 1919'da Yalta'nın <strong>Gurzuf</strong> kıyısında doğdu; çocukluğu babasının köyü <strong>Kızıltaş</strong>'ta geçti. 1931 kışında babasının gerekçesiz tutuklanmasını, kollektivizasyonu, Akmescid yıllarını, Tavrida Enstitüsü'ndeki tarih öğrenimini ve ilk şiirlerini yaşadı. Savaş onu esir kamplarına, Türkistan Lejyonu'na, Varşova'ya, bombalanan Berlin'e, İtalya'ya, İskoçya barakalarına ve sonunda Londra'ya sürükledi.</p>
-      <p>Türkiye'ye hayatında bir kez bile gelmedi; karar verdi ve kitaplarını Türkiye Türkçesiyle yazdı: <em>Korkunç Yıllar</em>, <em>Yurdunu Kaybeden Adam</em>, <em>Onlardan İnsanlar</em>, <em>O Topraklar Bizimdir</em>, <em>Dönüş</em>, <em>Badem Dibinde Beşikler</em>, <em>Üşüyen Sokak</em>, <em>Anneme Mektuplar</em>.</p>
-      <p>18 Mayıs 1944 sürgününün edebiyatımızdaki en ağır sayfalarını o yazdı. 22 Eylül 2011'de Southfields'teki evinde, 92 yaşında öldü; iki hafta sonra, çocukluğunun geçtiği köyünde doğduğu toprağa gömüldü — 69 yıl sonra.</p>
-      <div class="tags">
-        <span class="tag">Cengiz Dağcı</span><span class="tag">Kırım</span><span class="tag">Kırım Tatar edebiyatı</span>
-        <span class="tag">18 Mayıs 1944</span><span class="tag">Sürgün</span><span class="tag">Roman</span><span class="tag">Sesli makale</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel src">
-    <h2>Kaynakça ve emeği geçenler</h2>
-    <p>Anlatı, açık kaynaklar taranarak hazırlanmış özgün bir metindir; video ve ses bu proje için üretilmiştir.</p>
-    <ul>
-      <li>TDV İslam Ansiklopedisi — Cengiz Dağcı maddesi</li>
-      <li>Kırım Dernekleri Federasyonu ve Kırım'ın Sesi yayınları (yaşam tarihleri, sürgün ve cenaze bilgileri)</li>
-      <li>Yayınlanmış eser künyeleri ve ilk baskı yılları (Ötüken Neşriyat kayıtları)</li>
-      <li>Görseller: Fikriyat, Kırım'ın Sesi, TSA, Wikimedia Commons ve Eurovision arşivlerinden eğitim amaçlı alınmıştır; her birinin hakları kendi sahibine aittir.</li>
-      <li>Seslendirme ve müzik yatağı: bu proje için üretilmiştir. Altyazı, ses kaydının cihaz üstü konuşma tanıma ile çıkarılmış ve elle düzeltilmiş halidir.</li>
-    </ul>
-    <p class="warn">Bu çalışma eğitim/kişisel arşiv amaçlıdır. Kullanılan fotoğraflar üçüncü kişilere ait olabilir; ticari amaçla çoğaltılamaz, kaynak gösterilmeden alıntılamaz. Bir telif sorunu görürseniz <a href="https://github.com/Obrix-rgb/edebiyat-podcast/issues">issue açmanız</a> yeterlidir.</p>
-  </section>
-
-  <footer>
-    Kısayollar: <kbd>boşluk</kbd> oynat/duraklat · <kbd>←</kbd> <kbd>→</kbd> 10 sn · <kbd>C</kbd> altyazı · <kbd>F</kbd> tam ekran<br>
-    Edebiyat Podcast · GitHub Pages üzerinde yayınlanıyor · <a href="https://github.com/Obrix-rgb/edebiyat-podcast">kaynak depo</a>
-  </footer>
+<!-- ============ KAPI ============ -->
+<div id="kapi">
+  <div class="kutu">
+    <div class="kili">🔒</div>
+    <h1>Edebiyat Podcast</h1>
+    <p>Bu sayfa özeldir. Devam etmek için parolayı girin.</p>
+    <input id="parola" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Parola">
+    <button id="giris" class="primary">Kilidi aç</button>
+    <div id="hata"></div>
+    <div id="kapidurum"></div>
+    <p class="not">Videolar bu sunucuda <b>şifreli</b> durur; içerik yalnız parolanızla tarayıcınızda çözülür.
+       Parola kullandığınız başka bir hesap parolanız olmamalıdır.</p>
+  </div>
 </div>
 
-<script>
-(function(){
-  var v=document.getElementById('v'), time=document.getElementById('time'),
-      play=document.getElementById('play'), cc=document.getElementById('cc'),
-      fs=document.getElementById('fs'), dl=document.getElementById('dl'),
-      rate=document.getElementById('rate'), box=document.getElementById('chapters');
+<!-- ============ ICERIK ============ -->
+<div class="icerik">
+  <div class="wrap">
+    <div class="ust">
+      <header class="hero">
+        <span class="kicker">Edebiyat Podcast</span>
+        <h1 class="baslik">Bölümler</h1>
+        <p class="not" style="color:#8794a9;font-size:13.5px">Parola ile açıldı · 1. bölümü seçerek başlayın</p>
+      </header>
+      <button id="kilitle" class="ustbuton" title="Sayfayı tekrar kilitle">🔒 Kilitle</button>
+    </div>
 
-  var CHAPTERS=[
-    [0,"Giriş: gelmediği ülkenin yazarı"],
-    [22.2,"1919 — Gurzuf'ta doğuş, Kızıltaş çocukluğu"],
-    [41.5,"1931 — Tutuklama, kollektivizasyon, Akmescid"],
-    [64.5,"Öğrencilik, ilk çeviriler, Bahçesaray"],
-    [104.7,"Savaş: esir kampları, Türkistan Lejyonu"],
-    [130.4,"Savrulma: Polonya, Berlin, İtalya, Londra"],
-    [170.3,"Asıl mesele: yazmak ve Türkçe kararı"],
-    [195.0,"Kitaplar: Korkunç Yıllar'dan Üşüyen Sokak'a"],
-    [244.6,"18 Mayıs 1944 — sürgün ve edebiyatı"],
-    [283.0,"Etkisi: Kırım'ı ondan öğrendik"],
-    [298.1,"2011 — ölümü ve doğduğu köye dönüş"],
-    [318.6,"Kapanış: vefa borcu — okumak"]
-  ];
+    <div class="karti" id="karti"></div>
 
-  function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+    <figure class="player" style="margin:0">
+      <video id="v" controls playsinline preload="metadata"></video>
+      <figcaption class="bar">
+        <button id="oynat" class="primary">▶ Oynat</button>
+        <button data-atla="-10" title="10 saniye geri">⟲ 10s</button>
+        <button data-atla="10" title="10 saniye ileri">10s ⟳</button>
+        <span class="time" id="zaman">0:00 / 0:00</span>
+        <span class="spacer"></span>
+        <select id="hiz" title="Oynatma hızı">
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1× hız</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="1.75">1.75×</option>
+          <option value="2">2×</option>
+        </select>
+        <button id="cc" disabled>💬 Altyazı</button>
+        <button id="tam" title="Tam ekran">⛶</button>
+        <button id="indir" title="Videoyu indir">⭳ MP4</button>
+      </figcaption>
+      <div id="durum"><div id="yol"></div></div>
+    </figure>
 
-  CHAPTERS.forEach(function(c,i){
-    var b=document.createElement('button');
-    b.className='ch'; b.dataset.t=c[0];
-    b.innerHTML='<span class="t">'+fmt(c[0])+'</span><span class="n">'+c[1]+'</span>';
-    b.onclick=function(){ v.currentTime=c[0]+0.05; v.play(); };
-    box.appendChild(b);
-  });
-  var chBtns=[].slice.call(box.children);
+    <section class="panel">
+      <h2>Bölüm zaman çizelgesi</h2>
+      <div class="bolum-liste" id="bolumler"></div>
+    </section>
 
-  function sync(){
-    time.textContent = fmt(v.currentTime)+' / '+(isFinite(v.duration)?fmt(v.duration):'5:50');
-    var cur=-1;
-    for(var i=0;i<CHAPTERS.length;i++) if(v.currentTime+0.15>=CHAPTERS[i][0]) cur=i;
-    chBtns.forEach(function(b,i){ b.classList.toggle('active', i===cur); });
-    play.textContent = v.paused ? '▶ Oynat' : '❚❚ Duraklat';
-  }
-  v.addEventListener('timeupdate',sync);
-  v.addEventListener('loadedmetadata',sync);
-  v.addEventListener('play',sync); v.addEventListener('pause',sync);
-  v.addEventListener('ended',function(){ play.textContent='▶ Baştan'; });
-  play.onclick=function(){ v.paused ? v.play() : v.pause(); };
+    <section class="panel src">
+      <h2>Kaynakça ve emeği geçenler</h2>
+      <p>Anlatılar açık kaynaklar taranarak hazırlanmış özgün metinlerdir; video, ses ve görsel tasarım bu seri için üretildi.</p>
+      <ul>
+        <li>TDV İslam Ansiklopedisi ve Kırım Dernekleri Federasyonu yayınları (Cengiz Dağcı yaşam tarihleri, sürgün ve cenaze bilgileri)</li>
+        <li>Ötüken Neşriyat künyeleri ve ilk baskı yılları (Cengiz Dağcı eserleri)</li>
+        <li>Cengiz Dağcı bölümünde kullanılan arşiv fotoğrafları üçüncü kişilere aittir; eğitim amaçlı kullanılmıştır, hakları sahiplerindedir.</li>
+        <li>Oğuz Atay bölümünün görsel tasarımı tamamen bu proje için çizilmiştir.</li>
+        <li>1. bölümün altyazısı ses kaydından çıkarılıp elle düzeltilmiştir; 2. bölümde altyazı yoktur.</li>
+      </ul>
+      <p class="warn">Bu seri kişisel arşiv/görsel eğitim amaçlıdır ve parola ile korunur. Bir hak sahipliği sorunu görürseniz
+        <a href="https://github.com/Obrix-rgb/edebiyat-podcast/issues">issue açmanız</a> yeterlidir; içerik derhal kaldırılır.</p>
+    </section>
 
-  [].forEach.call(document.querySelectorAll('[data-seek]'),function(b){
-    b.onclick=function(){ v.currentTime=Math.max(0,Math.min(v.duration||1e9, v.currentTime+ +b.dataset.seek)); };
-  });
-  rate.onchange=function(){ v.playbackRate=+rate.value; };
-  function ccState(){
-    var t=v.textTracks[0]; if(!t) return;
-    cc.classList.toggle('on', t.mode==='showing');
-    cc.textContent = t.mode==='showing' ? '💬 Altyazı' : '💬 Kapalı';
-  }
-  cc.onclick=function(){
-    var t=v.textTracks[0]; if(!t) return;
-    t.mode = (t.mode==='showing') ? 'hidden' : 'showing'; ccState();
-  };
-  var t0=v.textTracks[0]; if(t0){ if(t0.mode==='hidden') t0.mode='showing'; t0.addEventListener('modechange',ccState); ccState(); }
-  fs.onclick=function(){
-    if(document.fullscreenElement) document.exitFullscreen();
-    else if(v.requestFullscreen) v.requestFullscreen();
-    else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen();
-  };
-  dl.onclick=function(){ var a=document.createElement('a'); a.href='video.mp4'; a.download='Cengiz-Dagci-Edebiyat-Podcast.mp4'; a.click(); };
+    <footer>
+      Kısayollar: <kbd>boşluk</kbd> oynat/duraklat · <kbd>←</kbd> <kbd>→</kbd> 10 sn · <kbd>C</kbd> altyazı · <kbd>F</kbd> tam ekran<br>
+      İçerik sunucuda AES-256 ile şifreli durur · GitHub Pages
+    </footer>
+  </div>
+</div>
 
-  document.addEventListener('keydown',function(e){
-    if(/input|select|textarea/i.test(e.target.tagName)) return;
-    if(e.code==='Space'){ e.preventDefault(); v.paused?v.play():v.pause(); }
-    else if(e.key==='ArrowRight'){ v.currentTime+=10; }
-    else if(e.key==='ArrowLeft'){ v.currentTime-=10; }
-    else if(e.key==='c'||e.key==='C'){ cc.click(); }
-    else if(e.key==='f'||e.key==='F'){ fs.click(); }
-  });
-  sync();
-})();
-</script>
+<script src="uygulama.js"></script>
 </body>
 </html>
