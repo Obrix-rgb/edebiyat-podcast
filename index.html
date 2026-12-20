@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cengiz Dağcı — Edebiyat Podcast</title>
+<meta name="description" content="Cengiz Dağcı'nın hayatını anlatan edebiyat podcast'i: video, bölümler ve Türkçe altyazı.">
+<meta property="og:title" content="Cengiz Dağcı — Edebiyat Podcast">
+<meta property="og:description" content="Hiç görmediği bir ülkeyi kendi diliyle yazan adam: Cengiz Dağcı.">
+<meta property="og:type" content="video.other">
+<meta property="og:video" content="video.mp4">
+<meta property="og:image" content="poster.jpg">
+<meta name="theme-color" content="#0d0f13">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🎙️</text></svg>">
+<style>
+  :root{
+    --bg:#0d0f13; --bg2:#141821; --card:#171c26; --line:#252c3a;
+    --tx:#e8ecf4; --dim:#9aa6bb; --acc:#e0b96a; --acc2:#c9885a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 520px at 50% -12%, #1d2432 0%, transparent 70%),
+      var(--bg);
+    color:var(--tx);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 16px 72px}
+  header.hero{text-align:center;margin-bottom:22px}
+  .kicker{
+    display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--acc);border:1px solid #3a3220;border-radius:999px;padding:5px 14px;
+    background:#1b1811;
+  }
+  h1{
+    font-family:Iowan Old Style,"Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-weight:600;font-size:clamp(28px,6vw,46px);line-height:1.12;margin:14px 0 6px;
+  }
+  .sub{color:var(--dim);margin:0;font-size:clamp(14px,2.6vw,17px)}
+  .meta{color:#6f7d94;font-size:13px;margin-top:10px}
+  .meta span{white-space:nowrap}
+  .meta i{color:#48546a;font-style:normal;margin:0 8px}
+
+  .player{
+    position:relative;background:#000;border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);margin-top:20px;
+  }
+  video{display:block;width:100%;aspect-ratio:16/9;background:#000;max-height:74vh}
+  video::cue{background:rgba(8,10,14,.72);color:#fff;font-size:0.95em;line-height:1.35;text-shadow:none}
+
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:11px 13px;background:var(--bg2);border-top:1px solid var(--line)}
+  button,select{
+    font:inherit;color:var(--tx);background:#1e2532;border:1px solid var(--line);
+    border-radius:9px;padding:7px 12px;cursor:pointer;transition:.15s;
+  }
+  button:hover,select:hover{background:#26303f;border-color:#33405538}
+  button:active{transform:translateY(1px)}
+  button.on{background:#2d2717;border-color:#5c4c26;color:var(--acc)}
+  .primary{background:linear-gradient(180deg,#e6c079,#cf9f50);color:#1a1408;border-color:#8a6a2c;font-weight:650}
+  .primary:hover{background:linear-gradient(180deg,#f0cd88,#d8a958)}
+  .spacer{flex:1 1 8px}
+  .time{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px;min-width:96px;text-align:center}
+
+  .panel{
+    margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  .panel h2{
+    font-family:Iowan Old Style,Palatino,Georgia,serif;font-size:20px;font-weight:600;
+    margin:0 0 12px;display:flex;align-items:center;gap:9px;
+  }
+  .panel h2::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--acc)}
+  .chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+  .ch{
+    display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:#1b212d;
+    border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;
+  }
+  .ch:hover{background:#222b3a;border-color:#3a4761}
+  .ch.active{background:#2d2717;border-color:#6b5829}
+  .ch .t{font-variant-numeric:tabular-nums;font-size:12px;color:var(--acc);flex:0 0 auto}
+  .ch .n{font-size:13.5px;color:#cfd8e6;line-height:1.35}
+  .ch.active .n{color:#f3e6c8}
+  .desc{color:#b6c1d3;font-size:15px}
+  .desc p{margin:0 0 10px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+  .tag{font-size:12px;color:#a9b6c9;background:#1b212d;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+  .src{font-size:13px;color:#8593a9}
+  .src ul{margin:8px 0 0;padding-left:20px}
+  .src li{margin:3px 0}
+  .src a{color:#93b4e6}
+  footer{text-align:center;color:#5c6a82;font-size:12.5px;margin-top:34px;line-height:1.7}
+  footer a{color:#7f9bc9}
+  .warn{margin-top:14px;border-left:3px solid #7c5a1f;background:#1c1811;padding:10px 14px;border-radius:0 8px 8px 0;color:#c8b487;font-size:13.5px}
+  kbd{font:12px ui-monospace,Menlo,Consolas,monospace;background:#20283a;border:1px solid #303b52;border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#c3cfe2}
+  @media (max-width:640px){ .bar{gap:7px} button,select{padding:6px 10px;font-size:14px} .time{min-width:0} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">Edebiyat Podcast</span>
+    <h1>Cengiz Dağcı</h1>
+    <p class="sub">Hiç görmediği bir ülkeyi kendi diliyle yazan adam — Kırım'dan Southfields'a bir ömür.</p>
+    <p class="meta"><span>🎧 5 dk 50 sn</span><i>•</i><span>1280×720</span><i>•</i><span>Altyazı: Türkçe</span><i>•</i><span>Aralık 2026</span></p>
+  </header>
+
+  <figure class="player" style="margin:0">
+    <video id="v" controls playsinline preload="metadata" poster="poster.jpg">
+      <source src="video.mp4" type="video/mp4">
+      <track id="tr" default kind="subtitles" srclang="tr" label="Türkçe" src="altyazi-tr.vtt">
+      Tarayıcınız gömülü video desteklemiyor. <a href="video.mp4">Videoyu indirin</a>.
+    </video>
+    <figcaption class="bar">
+      <button id="play" class="primary">▶ Oynat</button>
+      <button data-seek="-10" title="10 saniye geri">⟲ 10s</button>
+      <button data-seek="10" title="10 saniye ileri">10s ⟳</button>
+      <span class="time" id="time">0:00 / 5:50</span>
+      <span class="spacer"></span>
+      <select id="rate" title="Oynatma hızı">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1× hız</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="1.75">1.75×</option>
+        <option value="2">2×</option>
+      </select>
+      <button id="cc" class="on" title="Altyazı aç/kapat">💬 Altyazı</button>
+      <button id="fs" title="Tam ekran">⛶</button>
+      <button id="dl" title="Videoyu indir">⭳ MP4</button>
+    </figcaption>
+  </figure>
+
+  <section class="panel">
+    <h2>Bölümler</h2>
+    <div class="chapters" id="chapters"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Bu bölümde</h2>
+    <div class="desc">
+      <p>9 Mart 1919'da Yalta'nın <strong>Gurzuf</strong> kıyısında doğdu; çocukluğu babasının köyü <strong>Kızıltaş</strong>'ta geçti. 1931 kışında babasının gerekçesiz tutuklanmasını, kollektivizasyonu, Akmescid yıllarını, Tavrida Enstitüsü'ndeki tarih öğrenimini ve ilk şiirlerini yaşadı. Savaş onu esir kamplarına, Türkistan Lejyonu'na, Varşova'ya, bombalanan Berlin'e, İtalya'ya, İskoçya barakalarına ve sonunda Londra'ya sürükledi.</p>
+      <p>Türkiye'ye hayatında bir kez bile gelmedi; karar verdi ve kitaplarını Türkiye Türkçesiyle yazdı: <em>Korkunç Yıllar</em>, <em>Yurdunu Kaybeden Adam</em>, <em>Onlardan İnsanlar</em>, <em>O Topraklar Bizimdir</em>, <em>Dönüş</em>, <em>Badem Dibinde Beşikler</em>, <em>Üşüyen Sokak</em>, <em>Anneme Mektuplar</em>.</p>
+      <p>18 Mayıs 1944 sürgününün edebiyatımızdaki en ağır sayfalarını o yazdı. 22 Eylül 2011'de Southfields'teki evinde, 92 yaşında öldü; iki hafta sonra, çocukluğunun geçtiği köyünde doğduğu toprağa gömüldü — 69 yıl sonra.</p>
+      <div class="tags">
+        <span class="tag">Cengiz Dağcı</span><span class="tag">Kırım</span><span class="tag">Kırım Tatar edebiyatı</span>
+        <span class="tag">18 Mayıs 1944</span><span class="tag">Sürgün</span><span class="tag">Roman</span><span class="tag">Sesli makale</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel src">
+    <h2>Kaynakça ve emeği geçenler</h2>
+    <p>Anlatı, açık kaynaklar taranarak hazırlanmış özgün bir metindir; video ve ses bu proje için üretilmiştir.</p>
+    <ul>
+      <li>TDV İslam Ansiklopedisi — Cengiz Dağcı maddesi</li>
+      <li>Kırım Dernekleri Federasyonu ve Kırım'ın Sesi yayınları (yaşam tarihleri, sürgün ve cenaze bilgileri)</li>
+      <li>Yayınlanmış eser künyeleri ve ilk baskı yılları (Ötüken Neşriyat kayıtları)</li>
+      <li>Görseller: Fikriyat, Kırım'ın Sesi, TSA, Wikimedia Commons ve Eurovision arşivlerinden eğitim amaçlı alınmıştır; her birinin hakları kendi sahibine aittir.</li>
+      <li>Seslendirme ve müzik yatağı: bu proje için üretilmiştir. Altyazı, ses kaydının cihaz üstü konuşma tanıma ile çıkarılmış ve elle düzeltilmiş halidir.</li>
+    </ul>
+    <p class="warn">Bu çalışma eğitim/kişisel arşiv amaçlıdır. Kullanılan fotoğraflar üçüncü kişilere ait olabilir; ticari amaçla çoğaltılamaz, kaynak gösterilmeden alıntılamaz. Bir telif sorunu görürseniz <a href="https://github.com/Obrix-rgb/edebiyat-podcast/issues">issue açmanız</a> yeterlidir.</p>
+  </section>
+
+  <footer>
+    Kısayollar: <kbd>boşluk</kbd> oynat/duraklat · <kbd>←</kbd> <kbd>→</kbd> 10 sn · <kbd>C</kbd> altyazı · <kbd>F</kbd> tam ekran<br>
+    Edebiyat Podcast · GitHub Pages üzerinde yayınlanıyor · <a href="https://github.com/Obrix-rgb/edebiyat-podcast">kaynak depo</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var v=document.getElementById('v'), time=document.getElementById('time'),
+      play=document.getElementById('play'), cc=document.getElementById('cc'),
+      fs=document.getElementById('fs'), dl=document.getElementById('dl'),
+      rate=document.getElementById('rate'), box=document.getElementById('chapters');
+
+  var CHAPTERS=[
+    [0,"Giriş: gelmediği ülkenin yazarı"],
+    [22.2,"1919 — Gurzuf'ta doğuş, Kızıltaş çocukluğu"],
+    [41.5,"1931 — Tutuklama, kollektivizasyon, Akmescid"],
+    [64.5,"Öğrencilik, ilk çeviriler, Bahçesaray"],
+    [104.7,"Savaş: esir kampları, Türkistan Lejyonu"],
+    [130.4,"Savrulma: Polonya, Berlin, İtalya, Londra"],
+    [170.3,"Asıl mesele: yazmak ve Türkçe kararı"],
+    [195.0,"Kitaplar: Korkunç Yıllar'dan Üşüyen Sokak'a"],
+    [244.6,"18 Mayıs 1944 — sürgün ve edebiyatı"],
+    [283.0,"Etkisi: Kırım'ı ondan öğrendik"],
+    [298.1,"2011 — ölümü ve doğduğu köye dönüş"],
+    [318.6,"Kapanış: vefa borcu — okumak"]
+  ];
+
+  function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+
+  CHAPTERS.forEach(function(c,i){
+    var b=document.createElement('button');
+    b.className='ch'; b.dataset.t=c[0];
+    b.innerHTML='<span class="t">'+fmt(c[0])+'</span><span class="n">'+c[1]+'</span>';
+    b.onclick=function(){ v.currentTime=c[0]+0.05; v.play(); };
+    box.appendChild(b);
+  });
+  var chBtns=[].slice.call(box.children);
+
+  function sync(){
+    time.textContent = fmt(v.currentTime)+' / '+(isFinite(v.duration)?fmt(v.duration):'5:50');
+    var cur=-1;
+    for(var i=0;i<CHAPTERS.length;i++) if(v.currentTime+0.15>=CHAPTERS[i][0]) cur=i;
+    chBtns.forEach(function(b,i){ b.classList.toggle('active', i===cur); });
+    play.textContent = v.paused ? '▶ Oynat' : '❚❚ Duraklat';
+  }
+  v.addEventListener('timeupdate',sync);
+  v.addEventListener('loadedmetadata',sync);
+  v.addEventListener('play',sync); v.addEventListener('pause',sync);
+  v.addEventListener('ended',function(){ play.textContent='▶ Baştan'; });
+  play.onclick=function(){ v.paused ? v.play() : v.pause(); };
+
+  [].forEach.call(document.querySelectorAll('[data-seek]'),function(b){
+    b.onclick=function(){ v.currentTime=Math.max(0,Math.min(v.duration||1e9, v.currentTime+ +b.dataset.seek)); };
+  });
+  rate.onchange=function(){ v.playbackRate=+rate.value; };
+  function ccState(){
+    var t=v.textTracks[0]; if(!t) return;
+    cc.classList.toggle('on', t.mode==='showing');
+    cc.textContent = t.mode==='showing' ? '💬 Altyazı' : '💬 Kapalı';
+  }
+  cc.onclick=function(){
+    var t=v.textTracks[0]; if(!t) return;
+    t.mode = (t.mode==='showing') ? 'hidden' : 'showing'; ccState();
+  };
+  var t0=v.textTracks[0]; if(t0){ if(t0.mode==='hidden') t0.mode='showing'; t0.addEventListener('modechange',ccState); ccState(); }
+  fs.onclick=function(){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(v.requestFullscreen) v.requestFullscreen();
+    else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  };
+  dl.onclick=function(){ var a=document.createElement('a'); a.href='video.mp4'; a.download='Cengiz-Dagci-Edebiyat-Podcast.mp4'; a.click(); };
+
+  document.addEventListener('keydown',function(e){
+    if(/input|select|textarea/i.test(e.target.tagName)) return;
+    if(e.code==='Space'){ e.preventDefault(); v.paused?v.play():v.pause(); }
+    else if(e.key==='ArrowRight'){ v.currentTime+=10; }
+    else if(e.key==='ArrowLeft'){ v.currentTime-=10; }
+    else if(e.key==='c'||e.key==='C'){ cc.click(); }
+    else if(e.key==='f'||e.key==='F'){ fs.click(); }
+  });
+  sync();
+})();
+</script>
+</body>
+</html>
