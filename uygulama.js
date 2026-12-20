@@ -140,10 +140,10 @@ function oynaticiKur(ep) {
     v.appendChild(tr);
     tr.addEventListener('load', function () {
       tr.track.mode = 'hidden';            /* altyazı açık gelmez, kendin açarsın */
-      cc.disabled = false; cc.classList.remove('on'); cc.textContent = '💬 Altyazı';
+      cc.disabled = false; cc.classList.remove('on'); cc.textContent = '💬 Altyazı kapalı';
     });
   } else {
-    cc.disabled = true; cc.classList.add('kapali'); cc.textContent = '💬 Altyazı yok';
+    cc.disabled = true; cc.classList.remove('on'); cc.textContent = '💬 Altyazı yok';
   }
   bolumleriCiz(ep);
 }
@@ -211,11 +211,12 @@ document.addEventListener('DOMContentLoaded', function () {
     b.onclick = function () { v.currentTime = Math.max(0, Math.min((v.duration || cur.sure), v.currentTime + +b.dataset.atla)); };
   });
   $('hiz').onchange = function () { v.playbackRate = +$('hiz').value; };
+  var cc = $('cc');
   $('cc').onclick = function () {
     var t = v.textTracks[0]; if (!t || cc.disabled) return;
     t.mode = (t.mode === 'showing') ? 'hidden' : 'showing';
-    cc.classList.toggle('on', t.mode === 'showing');
-    cc.textContent = t.mode === 'showing' ? '💬 Altyazı' : '💬 Kapalı';
+    cc.classList.toggle('on', t.mode === 'showing');          /* altın vurgu = altyazı AÇIK */
+    cc.textContent = t.mode === 'showing' ? '💬 Altyazı açık' : '💬 Altyazı kapalı';
   };
   $('tam').onclick = function () {
     if (document.fullscreenElement) document.exitFullscreen();
